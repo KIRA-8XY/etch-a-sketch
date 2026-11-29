@@ -1,16 +1,30 @@
 const container = document.querySelector('#container')
 
 function generateGrid(size){
+    const squareSize = 480 / size;
+
     for (let i=0; i < size; i++){
         for (let j=0;j< size; j++){
+            let visits = 0;
             const square = document.createElement('div');
-            container.appendChild(square)
+            square.style.width = `${squareSize}px`;
+            square.style.height = `${squareSize}px`;
+            square.style.flex = `0 0 ${squareSize}px`;
+
+            container.appendChild(square);
 
             square.addEventListener('mouseenter', ()=>{
-                square.classList.add('hovered')
+                // square.classList.add('hovered');
+                visits++;
+                const red = Math.floor(Math.random() * 256);
+                const green = Math.floor(Math.random() * 256);
+                const blue = Math.floor(Math.random() * 256);
+                square.style.backgroundColor = `rgb(${red}, ${green}, ${blue})`;
+                square.style.opacity = Math.min(visits / 10, 1);
             })
         }
     }
+    
 }
 
 generateGrid(16);
